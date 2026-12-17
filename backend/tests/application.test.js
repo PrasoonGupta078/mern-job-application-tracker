@@ -136,4 +136,61 @@ describe('Job Tracker API', () => {
         expect(response.statusCode).toBe(400);
     });
 
+    // NEW TEST 1: PUT validation
+    test('PUT should reject missing required fields', async () => {
+        const application = await Application.create({
+            company: 'Google',
+            role: 'Developer'
+        });
+
+        const response = await request(app)
+            .put(`/api/applications/${application._id}`)
+            .send({ company: 'Google' });
+
+        expect(response.statusCode).toBe(400);
+        expect(response.body.errors).toBeDefined();
+        expect(response.body.errors.some(
+            error => error.msg === 'Job role is required'
+        )).toBe(true);
+    });
+
+    // NEW TEST 2: Status filtering
+    test('GET should filter applications by status', async () => {
+        await Application.create([
+            {
+                company: 'Google',
+                role: 'Developer',
+                status: 'Interview'
+            },
+            {
+                company: 'Microsoft',
+                role: 'Java Developer',
+                status: 'Applied'
+            },
+            {
+                company: 'Amazon',
+                role: 'Backend Developer',
+                status: 'Interview'
+            }
+        ]);
+
+        const response = await request(app)
+            .get('/api/applications?status=Interview');
+
+        expect(response.statusCode).toBe(200);
+        expect(response.body.length).toBe(2);
+        expect(response.body.every(
+            application => application.status === 'Interview'
+        )).toBe(true);
+    });
+
+    // NEW TEST 3: DELETE invalid ID
+    test('DELETE should reject an invalid application ID', async () => {
+        const response = await request(app)
+            .delete('/api/applications/invalid-id');
+
+        expect(response.statusCode).toBe(400);
+        expect(response.body.message).toBe('Invalid ID format');
+    });
+
 });
