@@ -23,16 +23,18 @@ const getApplications = async (filters) => {
     }
 
     if (filters.search) {
-        const searchRegex = {
-            $regex: filters.search,
-            $options: 'i'
-        };
+    const escapedSearch = filters.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-        query.$or = [
-            { company: searchRegex },
-            { role: searchRegex }
-        ];
-    }
+    const searchRegex = {
+        $regex: escapedSearch,
+        $options: 'i'
+    };
+
+    query.$or = [
+        { company: searchRegex },
+        { role: searchRegex }
+    ];
+}
 
     return Application.find(query).sort({ createdAt: -1 });
 };

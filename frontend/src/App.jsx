@@ -47,10 +47,8 @@ function App() {
     notes: ''
   });
 
-  const fetchApplications = async (showLoader = false) => {
+  const fetchApplications = async () => {
     try {
-      if (showLoader) setLoading(true);
-
       const response = await API.get('/applications');
       setApplications(response.data);
       setError('');
@@ -62,12 +60,43 @@ function App() {
         )
       );
     } finally {
-      if (showLoader) setLoading(false);
+      setLoading(false);
     }
   };
 
+  // Load applications when the component first mounts.
   useEffect(() => {
-    fetchApplications(true);
+    let ignore = false;
+
+    const loadApplications = async () => {
+      try {
+        const response = await API.get('/applications');
+
+        if (!ignore) {
+          setApplications(response.data);
+          setError('');
+        }
+      } catch (err) {
+        if (!ignore) {
+          setError(
+            getErrorMessage(
+              err,
+              'Could not load applications. Check your backend connection.'
+            )
+          );
+        }
+      } finally {
+        if (!ignore) {
+          setLoading(false);
+        }
+      }
+    };
+
+    loadApplications();
+
+    return () => {
+      ignore = true;
+    };
   }, []);
 
   const resetForm = () => {

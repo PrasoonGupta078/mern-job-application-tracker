@@ -9,7 +9,22 @@ const Application = require('../models/Application');
 jest.setTimeout(30000);
 
 beforeAll(async () => {
-    await mongoose.connect(process.env.MONGO_TEST_URI);
+    const testURI = process.env.MONGO_TEST_URI;
+    const developmentURI = process.env.MONGO_URI;
+
+    if (!testURI) {
+        throw new Error('MONGO_TEST_URI is missing. Tests cannot run safely.');
+    }
+
+    if (testURI === developmentURI) {
+        throw new Error('Test database must be different from development database.');
+    }
+
+    if (!testURI.includes('job_tracker_test')) {
+        throw new Error('Tests must use the job_tracker_test database.');
+    }
+
+    await mongoose.connect(testURI);
 });
 
 afterEach(async () => {

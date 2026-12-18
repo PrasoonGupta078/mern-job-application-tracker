@@ -1,75 +1,43 @@
-# CareerTrack — Job Application Tracker
+# CareerTrack – Job Application Tracker
 
-A full-stack MERN application that helps users organize and track their job applications in one place.
+CareerTrack is a full-stack MERN application that helps users organize and track their job applications in one place. Users can add, view, update, delete, search, and filter applications based on their current application status.
 
-CareerTrack provides a dashboard to manage applications, monitor their status, search by company or job role, and keep track of interview and offer progress.
+The project was developed as part of a Software Developer Intern technical assessment.
 
 ## Features
 
-- **Dashboard:** View total applications, interviews, offers and rejections.
-- **Application Management:** Add, view, edit and delete job applications.
-- **Status Tracking:** Track applications using Applied, Interview, Offer and Rejected statuses.
+- **Dashboard:** View job application statistics and an overview of applications.
+- **Create Applications:** Add company name, job role, application status, date, and notes.
+- **Manage Applications:** View, edit, and delete existing applications.
 - **Search:** Search applications by company name or job role.
-- **Status Filtering:** Filter applications by their current status.
+- **Status Filtering:** Filter applications by Applied, Interview, Offer, or Rejected.
 - **Form Validation:** Validate required fields and application status.
-- **Error Handling:** Display meaningful errors when API requests fail.
-- **Responsive Interface:** Use the dashboard across different screen sizes.
+- **Error Handling:** Handle API errors and invalid requests.
+- **Database Persistence:** Store application records in MongoDB.
+- **Responsive Interface:** Clean interface designed for different screen sizes.
 
 ## Technologies Used
 
-| Layer | Technology |
+| Area | Technologies |
 |---|---|
-| Frontend | React.js, Vite, CSS |
+| Frontend | React, Vite, JavaScript, HTML, CSS |
 | Backend | Node.js, Express.js |
-| Database | MongoDB Atlas |
-| ODM | Mongoose |
-| HTTP Client | Axios |
-| Icons | Lucide React |
-| Validation | Express Validator |
+| Database | MongoDB Atlas, Mongoose |
+| API Communication | Axios, REST API |
+| Validation | express-validator, Mongoose validation |
 | Testing | Jest, Supertest |
-| Development Tool | Code0 VS Code Extension |
+| Icons | Lucide React |
+| Development Tools | VS Code, Code0 |
 
-## Application Architecture
+## Project Architecture
 
-CareerTrack follows a layered architecture.
+CareerTrack follows a layered backend architecture to separate responsibilities and keep the code organized.
 
-### Frontend
-The React application provides the dashboard and application management interface. Axios sends HTTP requests to the backend API.
+**Request flow:**
 
-### Backend
-The Express.js server handles API requests through routes, controllers, middleware and services.
+React Frontend → Axios → Express Routes → Validation Middleware → Controller → Service → Mongoose Model → MongoDB
 
-### Database
-MongoDB stores job application records. Mongoose defines the application schema and handles database operations.
-
-### Request Flow
-
-```text
-React Frontend
-      |
-      v
-   Axios
-      |
-      v
-Express API Routes
-      |
-      v
-  Middleware
-      |
-      v
-  Controller
-      |
-      v
-   Service
-      |
-      v
-Mongoose Model
-      |
-      v
-    MongoDB
-```
-
-## Project Structure
+### Project Structure
 
 ```text
 mern-job-application-tracker/
@@ -92,75 +60,62 @@ mern-job-application-tracker/
 │   │   └── application.test.js
 │   ├── app.js
 │   ├── server.js
-│   ├── .env.example
-│   └── package.json
+│   ├── package.json
+│   └── .env.example
 │
 ├── frontend/
+│   ├── public/
 │   ├── src/
-│   │   ├── components/
+│   │   ├── assets/
 │   │   ├── services/
 │   │   │   └── api.js
 │   │   ├── App.jsx
 │   │   ├── App.css
 │   │   ├── index.css
 │   │   └── main.jsx
-│   └── package.json
+│   ├── index.html
+│   ├── package.json
+│   └── vite.config.js
+│
+├── docs/
+│   └── screenshots/
+│       ├── dashboard.png
+│       ├── application-management.png
+│       └── add-application.png
 │
 ├── .gitignore
 └── README.md
-```
-
-## API Endpoints
-
-Base URL: `http://localhost:5000`
-
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/` | Check API status |
-| GET | `/api/applications` | Retrieve all applications |
-| GET | `/api/applications/:id` | Retrieve an application by ID |
-| POST | `/api/applications` | Create an application |
-| PUT | `/api/applications/:id` | Update an application |
-| DELETE | `/api/applications/:id` | Delete an application |
-
-### Query Parameters
-
-The application list endpoint supports:
-
-- `search` — Search by company or role.
-- `status` — Filter by application status.
-
-Example:
-
-```text
-GET /api/applications?status=Interview
-GET /api/applications?search=Google
 ```
 
 ## Installation and Setup
 
 ### Prerequisites
 
+Make sure the following are installed:
+
 - Node.js and npm
-- MongoDB Atlas account or MongoDB instance
+- MongoDB Atlas account or a local MongoDB instance
 - Git
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/PrasoonGupta078/mern-job-application-tracker.git
-
 cd mern-job-application-tracker
 ```
 
-### 2. Configure the backend
+### 2. Configure the Backend
+
+Navigate to the backend directory:
 
 ```bash
 cd backend
 npm install
 ```
 
-Create a `.env` file inside the backend directory:
+Create a `.env` file inside the `backend` directory using `.env.example` as a reference.
+
+Configure the following environment variables:
 
 ```env
 PORT=5000
@@ -168,125 +123,167 @@ MONGO_URI=your_mongodb_connection_string
 MONGO_TEST_URI=your_test_database_connection_string
 ```
 
-Replace the example values with your own MongoDB connection strings. Keep `.env` private and never commit it to GitHub.
+**Important:** Use separate MongoDB databases for development and testing. Never commit your actual `.env` file or database credentials.
 
-### 3. Start the backend
+### 3. Start the Backend Server
+
+From the `backend` directory, run:
 
 ```bash
 npm run dev
 ```
 
-The backend runs at:
+The backend server will run at:
 
 `http://localhost:5000`
 
-### 4. Configure the frontend
+API base path:
 
-Open another terminal:
+`http://localhost:5000/api/applications`
+
+### 4. Configure and Start the Frontend
+
+Open another terminal and navigate to the frontend directory:
 
 ```bash
 cd frontend
 npm install
-```
-
-### 5. Start the frontend
-
-```bash
 npm run dev
 ```
 
-Open the local URL displayed by Vite, usually:
+The frontend will be available at:
 
 `http://localhost:5173`
 
+Keep both frontend and backend servers running while using the application.
+
+## API Endpoints
+
+Base URL: `/api/applications`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Retrieve all applications |
+| GET | `/:id` | Retrieve an application by ID |
+| POST | `/` | Create a new application |
+| PUT | `/:id` | Update an existing application |
+| DELETE | `/:id` | Delete an application |
+
+### Application Data Model
+
+Each application contains:
+
+| Field | Description |
+|---|---|
+| company | Company name |
+| role | Job role |
+| status | Applied, Interview, Offer, or Rejected |
+| date | Application date |
+| notes | Additional information |
+
+MongoDB automatically maintains `createdAt` and `updatedAt` timestamps.
+
 ## Testing
 
-The backend uses Jest and Supertest for API testing.
+The backend API is tested using **Jest and Supertest**.
 
-Run the tests from the backend directory:
+The test suite covers:
+
+- API availability
+- Creating and retrieving applications
+- Updating and deleting applications
+- Required-field validation
+- Invalid application status
+- Non-existent application handling
+- Invalid ID handling
+- Status filtering
+
+**Latest test result:**
+
+- Test Suites: 1 passed
+- Tests: 13 passed
+
+Tests use a separate test database configured through `MONGO_TEST_URI`, keeping test records separate from development data.
+
+To run the backend tests:
 
 ```bash
+cd backend
 npm test
 ```
 
-The current test suite contains **13 passing tests**, covering:
+## Application Screenshots
 
-- API health check
-- Application creation and retrieval
-- Application updates and deletion
-- Required-field validation
-- Invalid status validation
-- Non-existent application handling
-- Invalid application IDs
-- Update validation
-- Status-based filtering
-- Invalid ID handling during deletion
-
-The frontend was also manually verified through nine scenarios, including form validation, CRUD operations, search, filtering and API error handling.
-
-Tests use a separate MongoDB test database configured through `MONGO_TEST_URI`.
-
-## Screenshots and Demo
-
-Screenshots of the application will be added here.
-
-<!-- Add screenshots after placing them in the docs/screenshots directory. -->
-
-### Dashboard
+### 1. Dashboard
 
 ![CareerTrack Dashboard](docs/screenshots/dashboard.png)
 
-### Add Application
-
-![Add Application](docs/screenshots/add-application.png)
-
-### Application Management
+### 2. Application Management
 
 ![Application Management](docs/screenshots/application-management.png)
 
-**Demo:** Add a deployed application URL or demonstration video link here when available.
+### 3. Add Application
+
+![Add Application](docs/screenshots/add-application.png)
 
 ## AI-Assisted Development Experience
 
-The project was developed with assistance from the Code0 VS Code extension, using OpenRouter's free tier.
+During development, I used the **Code0 VS Code extension**, connected through the OpenRouter free-tier provider, as an AI-assisted development and code-review tool.
 
-Code0 was used as a development assistant for code review, architecture analysis and test-case identification. Its suggestions were independently checked against the actual source code.
+The tool was used for code analysis, identifying potential improvements, and reviewing test coverage. I independently checked its suggestions against the source code, implemented relevant changes, and verified the results.
 
-### Code0 Development Activities
+### Code0 Activities
 
-1. **Backend Architecture Review:** Reviewed backend structure, responsibilities of different layers and the POST request flow.
-2. **React Frontend Review:** Examined React hooks, state management, Axios integration, CRUD workflows and accessibility improvements.
-3. **Backend API and Database Review:** Analysed API behaviour, validation, HTTP responses, MongoDB connection, Mongoose schema and database separation.
-4. **Test Coverage Review:** Identified missing API test cases. The suggested cases were independently checked and implemented, increasing the backend test suite from 10 to 13 tests.
+**Activity 1 – Backend Architecture Review**
+
+- Reviewed backend architecture and traced the POST request flow.
+- Verified the findings against actual source files.
+- Identified improvement opportunities and corrected inaccurate AI observations.
+
+**Activity 2 – React Frontend Review**
+
+- Reviewed React hooks, state management, Axios integration, and CRUD workflows.
+- Examined search, filtering, and frontend accessibility.
+- Independently verified the findings against the frontend source files.
+
+**Activity 3 – Backend API and Database Review**
+
+- Reviewed API routes, controllers, services, validation, and HTTP responses.
+- Examined MongoDB configuration, Mongoose schema, and database queries.
+- Verified the separation between development and test databases.
+
+**Activity 4 – Backend Test Coverage Review**
+
+- Asked Code0 to identify missing backend test cases without modifying files.
+- Reviewed its suggestions for validation, filtering, and invalid IDs.
+- Implemented three additional test cases and verified the complete test suite.
 
 ### Independent Verification
 
-AI-generated suggestions were not accepted blindly. Findings were checked against the actual source files, and inaccurate suggestions were corrected. The final implementation and test results were verified independently.
+Code0 was used as an assistance tool, not as a replacement for development or testing. Suggestions were checked against the actual implementation, and the final changes were tested independently.
 
-## Known Limitations
+## Current Limitations
 
-- The current application does not implement user authentication or role-based access.
-- Application records are not separated between multiple users.
-- The application list does not currently implement pagination.
-- MongoDB Atlas connectivity depends on network access configuration.
-- The application is intended as a practical job-tracking project rather than a production-ready multi-user service.
+- Authentication and user-specific application accounts are not implemented.
+- The application currently uses a local frontend and backend development setup.
+- The project does not currently have a deployed live demo.
 
 ## Future Improvements
 
 - User authentication and authorization.
-- Individual user application records.
-- Pagination for larger application lists.
-- Dashboard analytics and application trends.
-- Deployment with a hosted frontend and backend.
+- Pagination for large application lists.
+- Configurable API URLs for deployment.
+- Deployment of the frontend and backend.
+- Additional dashboard analytics and application insights.
 
-## Author
+## Repository
 
-**Prasoon Gupta**
-
-MCA Student | Full-Stack Development Enthusiast
-
-GitHub: [PrasoonGupta078](https://github.com/PrasoonGupta078)
+GitHub: https://github.com/PrasoonGupta078/mern-job-application-tracker
 
 ---
 
-*CareerTrack — Keep your job search organized.*
+**Developed by:** Prasoon Gupta
+
+**Project:** CareerTrack – Job Application Tracker
+
+**Technology:** MERN Stack
