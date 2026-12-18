@@ -7,7 +7,7 @@ The project was developed as part of a Software Developer Intern technical asses
 ## Features
 
 - **Dashboard:** View job application statistics and an overview of applications.
-- **Create Applications:** Add company name, job role, application status, date, and notes.
+- **Create Applications:** Add company name, job role, application status, and notes. Application dates are recorded automatically.
 - **Manage Applications:** View, edit, and delete existing applications.
 - **Search:** Search applications by company name or job role.
 - **Status Filtering:** Filter applications by Applied, Interview, Offer, or Rejected.
@@ -178,10 +178,10 @@ Each application contains:
 | company | Company name |
 | role | Job role |
 | status | Applied, Interview, Offer, or Rejected |
-| date | Application date |
+| date | Application date, automatically assigned a default value when a record is created |
 | notes | Additional information |
 
-MongoDB automatically maintains `createdAt` and `updatedAt` timestamps.
+MongoDB automatically maintains `createdAt` and `updatedAt` timestamps through Mongoose.
 
 ## Testing
 
