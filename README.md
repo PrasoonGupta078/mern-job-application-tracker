@@ -67,6 +67,11 @@ mern-job-application-tracker/
 │   ├── public/
 │   ├── src/
 │   │   ├── assets/
+│   │   ├── components/
+│   │   │   ├── Sidebar.jsx
+│   │   │   ├── StatsCards.jsx
+│   │   │   ├── ApplicationTable.jsx
+│   │   │   └── ApplicationForm.jsx
 │   │   ├── services/
 │   │   │   └── api.js
 │   │   ├── App.jsx
