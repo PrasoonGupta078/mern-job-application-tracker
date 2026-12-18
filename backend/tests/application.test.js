@@ -151,7 +151,6 @@ describe('Job Tracker API', () => {
         expect(response.statusCode).toBe(400);
     });
 
-    // NEW TEST 1: PUT validation
     test('PUT should reject missing required fields', async () => {
         const application = await Application.create({
             company: 'Google',
@@ -169,7 +168,6 @@ describe('Job Tracker API', () => {
         )).toBe(true);
     });
 
-    // NEW TEST 2: Status filtering
     test('GET should filter applications by status', async () => {
         await Application.create([
             {
@@ -199,13 +197,22 @@ describe('Job Tracker API', () => {
         )).toBe(true);
     });
 
-    // NEW TEST 3: DELETE invalid ID
     test('DELETE should reject an invalid application ID', async () => {
         const response = await request(app)
             .delete('/api/applications/invalid-id');
 
         expect(response.statusCode).toBe(400);
         expect(response.body.message).toBe('Invalid ID format');
+    });
+
+    test('GET should reject duplicate search parameters', async () => {
+        const response = await request(app)
+            .get('/api/applications?search=google&search=microsoft');
+
+        expect(response.statusCode).toBe(400);
+        expect(response.body.message).toBe(
+            'Search parameter must be a single string'
+        );
     });
 
 });

@@ -15,6 +15,7 @@ const sanitizeApplicationData = (data) => {
     return sanitized;
 };
 
+
 const getApplications = async (filters) => {
     const query = {};
 
@@ -22,22 +23,29 @@ const getApplications = async (filters) => {
         query.status = filters.status;
     }
 
-    if (filters.search) {
-    const escapedSearch = filters.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (filters.search !== undefined) {
+        if (typeof filters.search !== 'string') {
+            const error = new Error('Search parameter must be a single string');
+            error.statusCode = 400;
+            throw error;
+        }
 
-    const searchRegex = {
-        $regex: escapedSearch,
-        $options: 'i'
-    };
+        const escapedSearch = filters.search.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    query.$or = [
-        { company: searchRegex },
-        { role: searchRegex }
-    ];
-}
+        const searchRegex = {
+            $regex: escapedSearch,
+            $options: 'i'
+        };
+
+        query.$or = [
+            { company: searchRegex },
+            { role: searchRegex }
+        ];
+    }
 
     return Application.find(query).sort({ createdAt: -1 });
 };
+
 
 const getApplicationById = async (id) => {
     return Application.findById(id);
