@@ -169,7 +169,7 @@ Base URL: `/api/applications`
 | PUT | `/:id` | Update an existing application |
 | DELETE | `/:id` | Delete an application |
 
-### Application Data Model
+## Application Data Model
 
 Each application contains:
 
@@ -197,11 +197,12 @@ The test suite covers:
 - Non-existent application handling
 - Invalid ID handling
 - Status filtering
+- Invalid or duplicate search parameters
 
 **Latest test result:**
 
 - Test Suites: 1 passed
-- Tests: 13 passed
+- Tests: 14 passed
 
 Tests use a separate test database configured through `MONGO_TEST_URI`, keeping test records separate from development data.
 
